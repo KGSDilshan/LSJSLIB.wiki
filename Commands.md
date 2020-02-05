@@ -15,10 +15,10 @@ This page will describe the functionality of each available command in the JS li
 * [stopDD](#003-stopDD)
 * [rot](#004-rot)
 * [rotul](#005-rotul)
-* [e-t](#005-e-t)
-* [p-o](#006-p-o)
-* [ansFlip](#007-ansFlip)
-* [ansInsWord](#008-ansInsWord)
+* [e-t](#006-e-t)
+* [p-o](#007-p-o)
+* [ansFlip](#008-ansFlip)
+* [ansInsWord](#009-ansInsWord)
 
 </p>
 </details>
@@ -34,16 +34,17 @@ Marks the survey to had DD ran for it from this question onward. Currently suppo
 [Back to table of contents](#table-of-contents)
 ***
 
-### 002`pauseDD`
+### 002 `pauseDD`
 
 If the runDD command was executed, then stops DD for this question only. DD will continue as normal after this question.
 
 **Example:**\
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`<pauseDD></pauseDD>`
+
 [Back to table of contents](#table-of-contents)
 ***
 
-### 003`stopDD`
+### 003 `stopDD`
 
 Stops running DD for the rest of the survey and this question inclusive. If the runDD command wasn't executed, it does nothing.
 
