@@ -47,7 +47,7 @@ Used to have runDD avoid certain answer options in radio questions.
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`<excludeDD>Q1,1|Q2,3,4,5|Q3,99</excludeDD>`
 
 **Explanation:**\
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Don't select options 1 for Q1. Don't select options 3, 4, 5 for Q2, and don't select option 99 for Q3`
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Don't select options 1 for Q1. Don't select options 3, 4, 5 for Q2, and don't select option 99 for Q3
 
 
 [Back to table of contents](#table-of-contents)
@@ -97,6 +97,7 @@ When numbers are surrounded in square brackets, it assigns those answer option i
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`<rot id="example1">item1,|item2, |$$ or |item3,</rot> matches order of <rot id="example1">test1| test2|$$ or |test3</rot>`
 
 To have two rotating elements match rotation, simply give them the said HTML ID. Here both rotations contain the id `example1`.
+This way of assigning ID also stores the rotation order in a cookie. This means
 
 [Back to table of contents](#table-of-contents)
 ***
