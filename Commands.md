@@ -1,5 +1,5 @@
 # JSLIB Commands
-**Updated as of: 2/4/2020**
+**Updated as of: 2/19/2020**
 
 This page will describe the functionality of each available command in the JS lib built so far. The page is under construction and as new commands are created they will be documented here. Each command is meant to be placed into the question text of a question.
 
