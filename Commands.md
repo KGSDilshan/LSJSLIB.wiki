@@ -11,14 +11,19 @@ This page will describe the functionality of each available command in the JS li
 <p>
 
 * [runDD](#001-runDD)
-* [pauseDD](#002-pauseDD)
-* [stopDD](#003-stopDD)
-* [rot](#004-rot)
-* [rotul](#005-rotul)
-* [e-t](#006-e-t)
-* [p-o](#007-p-o)
-* [ansFlip](#008-ansFlip)
-* [ansInsWord](#009-ansInsWord)
+* [excludeDD](#002-excludeDD)
+* [pauseDD](#003-pauseDD)
+* [stopDD](#004-stopDD)
+* [rot](#005-rot)
+* [rotul](#006-rotul)
+* [e-t](#007-e-t)
+* [e-o](#008-e-o)
+* [t-o](#009-t-o)
+* [p-o](#010-p-o)
+* [EnablingTextFiltering](#011-Enabling-Text-filtering)
+* [ansFlip](#012-ansFlip)
+* [ansInsWord](#013-ansInsWord)
+* [RotationTracking](#014-RotationTracking)
 
 </p>
 </details>
@@ -32,9 +37,23 @@ Marks the survey to had DD ran for it from this question onward. Currently suppo
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`<runDD></runDD>`
 
 [Back to table of contents](#table-of-contents)
+
+***
+### 002 `excludeDD`
+
+Used to have runDD avoid certain answer options in radio questions.
+
+**Example:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`<excludeDD>Q1,1|Q2,3,4,5|Q3,99</excludeDD>`
+
+**Explanation:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`Don't select options 1 for Q1. Don't select options 3, 4, 5 for Q2, and don't select option 99 for Q3`
+
+
+[Back to table of contents](#table-of-contents)
 ***
 
-### 002 `pauseDD`
+### 003 `pauseDD`
 
 If the runDD command was executed, then stops DD for this question only. DD will continue as normal after this question.
 
@@ -44,7 +63,7 @@ If the runDD command was executed, then stops DD for this question only. DD will
 [Back to table of contents](#table-of-contents)
 ***
 
-### 003 `stopDD`
+### 004 `stopDD`
 
 Stops running DD for the rest of the survey and this question inclusive. If the runDD command wasn't executed, it does nothing.
 
@@ -54,7 +73,7 @@ Stops running DD for the rest of the survey and this question inclusive. If the 
 [Back to table of contents](#table-of-contents)
 ***
 
-### 004 `rot`
+### 005 `rot`
 
 Rotates inline text and if specified, answer options as well.
 
@@ -82,7 +101,7 @@ To have two rotating elements match rotation, simply give them the said HTML ID.
 [Back to table of contents](#table-of-contents)
 ***
 
-### 005 `rotul`
+### 006 `rotul`
 
 This functions identically to `<rot>`. The difference is that this will make a list, where as rot was inline rotation.
 
@@ -92,27 +111,64 @@ This functions identically to `<rot>`. The difference is that this will make a l
 [Back to table of contents](#table-of-contents)
 ***
 
-### 006 `e-t`
+### 007 `e-t`
 
 Email and Texting only. Text or data surrounded by this tag will only be shown when pMode is email(2)/texting(3).
 
 **Example:**\
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`<e-t>My email only text<br>I can do this</e-t>`
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`<e-t>My email/Text only content<br>I can do this</e-t>`
 
 [Back to table of contents](#table-of-contents)
 ***
 
-### 007 `p-o`
+### 010 `e-o`
+
+Email Only. Text or data surrounded by this tag will only be shown when pMode is Email (2).
+
+**Example:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`<e-o>My email only text<br>I can do this</e-o>`
+
+[Back to table of contents](#table-of-contents)
+***
+
+### 010 `t-o`
+
+Text only. Text or data surrounded by this tag will only be shown when pMode is Text (3).
+
+**Example:**\
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`<t-o>My Text only text<br>I can do this</t-o>`
+
+[Back to table of contents](#table-of-contents)
+***
+
+### 010 `p-o`
 
 Phone only. Text or data surrounded by this tag will only be shown when pMode is Phone (1).
 
 **Example:**\
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`<e-t>My email only text<br>I can do this</e-t>`
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;`<p-o>My email only text<br>I can do this</p-o>`
 
 [Back to table of contents](#table-of-contents)
 ***
 
-### 008 `ansFlip`
+### 011 `Enabling Text filtering`
+
+The previous commands filter text, however, they require a little bit of setup. On the first question to appear
+on the survey, you must include the following script:
+```javascript
+<script>
+    SetpMode({pMode});
+    ParseModeText();
+</script>
+```
+This is only required ONCE and on the first question. It will set the pMode for the tags to start using, and
+the second line allows you use the tags in the same question you have this script.
+
+
+[Back to table of contents](#table-of-contents)
+***
+
+### 012 `ansFlip`
 
 **Arguments:**\
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*number* first index
@@ -129,7 +185,7 @@ Flips answer options from index 1 to index 4.
 [Back to table of contents](#table-of-contents)
 ***
 
-### 009 `ansInsWord`
+### 013 `ansInsWord`
 **Arguments:**\
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*string* word
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;*number* index
@@ -143,3 +199,31 @@ Inserts the word, "OR" after the answer option at index 2. It will look like "A 
 
 [Back to table of contents](#table-of-contents)
 ***
+
+### 014 `RotationTracking`
+
+To set up Rotation tracking for a survey there are two steps. 
+Step 1) As the last question of the survey, make a short free text. It's question text is:
+```javascript
+<script>
+$(document).ready(function() {
+    $('#question{QID}').hide();
+    $('#movenextbtn').hide();
+    $('#question{QID} input[type="text"]').val(Cookies.get('rotationTracker'));
+	Cookies.remove('rotationTracker');
+    $('#movenextbtn, #movesubmitbtn').trigger('click');
+  });
+</script>
+```
+Step 2) In the first question of the survey, include this script:
+```javascript
+<script>
+    StartRotationTracker()
+</script>
+```
+With this setup, when you look at responses on a completed survey, the shortfree text will include
+the rotations for the whole survey.
+
+[Back to table of contents](#table-of-contents)
+***
+
