@@ -138,7 +138,7 @@ The previous commands filter text, however, they require a little bit of setup. 
 on the survey, you must include the following script:
 ```javascript
 <script>
-    SetpMode({pMode});
+    SetpMode('{pMode}');
     ParseModeText();
 </script>
 ```
